@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аккаунты Steam | Магазин</title>
+    <style>
+        :root {
+            --bg-color: #1a1a1d;
+            --card-bg: #25252b;
+            --text-color: #ffffff;
+            --accent-color: #00a8ff;
+            --status-free-bg: rgba(46, 204, 113, 0.2);
+            --status-booked-bg: rgba(231, 76, 60, 0.2);
+        }
+
+        .light-theme {
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-color: #1a1a1d;
+            --accent-color: #007acc;
+            --status-free-bg: rgba(46, 204, 113, 0.1);
+            --status-booked-bg: rgba(231, 76, 60, 0.1);
+        }
+
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: var(--bg-color); 
+            color: var(--text-color); 
+            margin: 0; 
+            padding: 20px; 
+            text-align: center; 
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Контейнер для кнопок управления */
+        .controls {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .control-btn {
+            padding: 10px 15px;
+            cursor: pointer;
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--accent-color);
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+        .control-btn:hover { transform: scale(1.05); }
+
+        .container { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 25px; 
+            margin-top: 80px;
+        }
+
+        .card { 
+            background: var(--card-bg); 
+            border-radius: 16px; 
+            padding: 24px; 
+            width: 300px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3); 
+            transition: background 0.3s, transform 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); }
+
+        .descr { font-size: 14px; opacity: 0.8; margin-bottom: 20px; min-height: 40px; }
+
+        .gallery { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+        .gallery img { 
+            width: 80px; height: 80px; 
+            object-fit: cover; border-radius: 10px; 
+            cursor: pointer; border: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .gallery img:hover { border-color: var(--accent-color); transform: scale(1.05); }
+
+        .status { 
+            font-weight: bold; padding: 10px; 
+            border-radius: 8px; display: block; 
+            margin-top: 15px; text-transform: uppercase; 
+            font-size: 14px; letter-spacing: 1px;
+        }
+        .free { background: var(--status-free-bg); color: #2ecc71; border: 1px solid #2ecc71; }
+        .booked { background: var(--status-booked-bg); color: #e74c3c; border: 1px solid #e74c3c; }
+
+        #modal { 
+            display: none; position: fixed; 
+            top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.95); justify-content: center; 
+            align-items: center; z-index: 1100; 
+        }
+        #modal img { max-width: 90%; max-height: 85%; border-radius: 12px; border: 2px solid white; }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <button id="theme-toggle" class="control-btn">🌓 Theme</button>
+        <button id="lang-toggle" class="control-btn">🇷🇺 RU / EN</button>
+    </div>
+
+    <h1 data-i18n="main_title">Доступные Аккаунты Steam</h1>
+    <p><a href="https://funpay.com/users/2529877/" target="_blank" id="profile-link" data-i18n="profile_link" style="color: var(--accent-color); text-decoration: none; font-weight: bold;">Мой профиль на FunPay</a></p>
+
+    <div class="container">
+        <div class="card">
+            <h3 data-i18n="card1_title">Dead by Daylight "KZ"</h3>
+            <p class="descr" data-i18n="card1_descr">Личный аккаунт с игрой Dead by Daylight (Казахстан).</p>
+            <div class="gallery">
+                <img src="https://i.postimg.cc/pVkf6WFd/Snimok-ekрана-2026-03-27-113333.png" onclick="view(this.src)">
+                <img src="https://i.postimg.cc/PxjWBNyC/Snimok-ekрана-2026-03-27-113319.png" onclick="view(this.src)">
+                <img src="https://i.postimg.cc/hjrfG0WP/photo-2026-03-27-12-39-15(1).png" onclick="view(this.src)">
+            </div>
+            <div id="status-acc1" class="status" data-i18n="loading">Загрузка...</div>
+        </div>
+
+        <div class="card">
+            <h3 data-i18n="empty_title">Пусто</h3>
+            <p class="descr" data-i18n="empty_descr">Нет описания.</p>
+            <div class="gallery">
+                <img src="https://i.postimg.cc/hjrfG0WP/photo-2026-03-27-12-39-15(1).png" onclick="view(this.src)">
+            </div>
+            <div id="status-acc2" class="status" data-i18n="loading">Загрузка...</div>
+        </div>
+
+        <div class="card">
+            <h3 data-i18n="empty_title">Пусто</h3>
+            <p class="descr" data-i18n="empty_descr">Нет описания.</p>
+            <div class="gallery">
+                <img src="https://i.postimg.cc/hjrfG0WP/photo-2026-03-27-12-39-15(1).png" onclick="view(this.src)">
+            </div>
+            <div id="status-acc3" class="status" data-i18n="loading">Загрузка...</div>
+        </div>
+    </div>
+
+    <div id="modal" onclick="this.style.display='none'"><img id="mImg"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCPbAtGs-eVb0x_TJq63-PvhhCv8QDkVgw",
+            authDomain: "myfunpayshop.firebaseapp.com",
+            projectId: "myfunpayshop",
+            storageBucket: "myfunpayshop.firebasestorage.app",
+            messagingSenderId: "679399511563",
+            appId: "1:679399511563:web:fef8b706106ecdb31e190e",
+            measurementId: "G-X167D48MCN",
+            databaseURL: "https://myfunpayshop-default-rtdb.firebaseio.com"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // --- ЛОГИКА ПЕРЕВОДА ---
+        const translations = {
+            ru: {
+                main_title: "Доступные Аккаунты Steam",
+                profile_link: "Мой профиль на FunPay",
+                card1_title: "Dead by Daylight 'KZ'",
+                card1_descr: "Личный аккаунт с игрой Dead by Daylight (Казахстан).",
+                empty_title: "Пусто",
+                empty_descr: "Нет описания.",
+                loading: "Загрузка...",
+                status_free: "Свободен",
+                status_booked: "Забронирован"
+            },
+            en: {
+                main_title: "Available Steam Accounts",
+                profile_link: "My FunPay Profile",
+                card1_title: "Dead by Daylight 'KZ'",
+                card1_descr: "Personal account with Dead by Daylight (Kazakhstan).",
+                empty_title: "Empty",
+                empty_descr: "No description available.",
+                loading: "Loading...",
+                status_free: "Available",
+                status_booked: "Booked"
+            }
+        };
+
+        let currentLang = localStorage.getItem('user-lang') || 'ru';
+
+        function updateLanguage() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerText = translations[currentLang][key];
+                }
+            });
+            // Обновляем статусы из Firebase, так как они зависят от языка
+            ['acc1', 'acc2', 'acc3'].forEach(refreshStatus);
+        }
+
+        document.getElementById('lang-toggle').onclick = () => {
+            currentLang = currentLang === 'ru' ? 'en' : 'ru';
+            localStorage.setItem('user-lang', currentLang);
+            updateLanguage();
+        };
+
+        // --- ТЕМА И СТАТУСЫ ---
+        const toggleBtn = document.getElementById('theme-toggle');
+        toggleBtn.onclick = () => {
+            document.body.classList.toggle('light-theme');
+            localStorage.setItem('user-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+        };
+
+        if (localStorage.getItem('user-theme') === 'light') document.body.classList.add('light-theme');
+
+        // Хранилище для последних данных из Firebase, чтобы обновлять их при смене языка
+        const lastData = {};
+
+        function listen(id) {
+            onValue(ref(db, 'accounts/' + id), (snap) => {
+                lastData[id] = snap.val();
+                refreshStatus(id);
+            });
+        }
+
+        function refreshStatus(id) {
+            const data = lastData[id];
+            const status = data ? data.status : 'free';
+            const el = document.getElementById('status-' + id);
+            if(el) {
+                el.innerText = currentLang === 'ru' ? 
+                    (status === 'free' ? 'Свободен' : 'Забронирован') : 
+                    (status === 'free' ? 'Available' : 'Booked');
+                el.className = 'status ' + (status === 'free' ? 'free' : 'booked');
+            }
+        }
+
+        ['acc1', 'acc2', 'acc3'].forEach(listen);
+        updateLanguage(); // Инициализация языка при загрузке
+
+        window.view = (src) => { document.getElementById('mImg').src = src; document.getElementById('modal').style.display = 'flex'; };
+    </script>
+</body>
+</html>
