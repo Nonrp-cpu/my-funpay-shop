@@ -57,12 +57,23 @@
         }
         .control-btn:hover { transform: scale(1.05); }
 
+        /* Стили для заголовков разделов */
+        .section-title {
+            margin-top: 60px;
+            font-size: 28px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
         .container { 
             display: flex; 
             flex-wrap: wrap; 
             justify-content: center; 
             gap: 25px; 
-            margin-top: 80px;
+            margin-top: 20px;
+            margin-bottom: 40px;
         }
 
         .card { 
@@ -95,6 +106,27 @@
         .free { background: var(--status-free-bg); color: #2ecc71; border: 1px solid #2ecc71; }
         .booked { background: var(--status-booked-bg); color: #e74c3c; border: 1px solid #e74c3c; }
 
+        /* Кнопка для офлайн активаций */
+        .buy-btn {
+            display: block;
+            margin-top: 15px;
+            padding: 10px;
+            background: var(--accent-color);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+        .buy-btn:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
         #modal { 
             display: none; position: fixed; 
             top: 0; left: 0; width: 100%; height: 100%; 
@@ -102,50 +134,132 @@
             align-items: center; z-index: 1100; 
         }
         #modal img { max-width: 90%; max-height: 85%; border-radius: 12px; border: 2px solid white; }
+
+        /* Скрываем всплывающую панель Google Translate вверху экрана */
+        .skiptranslate iframe { display: none !important; }
+        body { top: 0 !important; }
+        .goog-te-combo { display: none; }
     </style>
 </head>
 <body>
+
+    <div id="google_translate_element" style="display:none;"></div>
 
     <div class="controls">
         <button id="theme-toggle" class="control-btn">🌓 Theme</button>
         <button id="lang-toggle" class="control-btn">🇷🇺 RU / EN</button>
     </div>
 
-    <h1 data-i18n="main_title">Доступные Аккаунты Steam</h1>
-    <p><a href="https://funpay.com/users/2529877/" target="_blank" id="profile-link" data-i18n="profile_link" style="color: var(--accent-color); text-decoration: none; font-weight: bold;">Мой профиль на FunPay</a></p>
+    <h1>Доступные Аккаунты Steam</h1>
+    <p><a href="https://funpay.com/users/2529877/" target="_blank" id="profile-link" style="color: var(--accent-color); text-decoration: none; font-weight: bold;">Мой профиль на FunPay</a></p>
 
+    <h2 class="section-title">Аренда Аккаунтов</h2>
     <div class="container">
         <div class="card">
-            <h3 data-i18n="card1_title">Dead by Daylight "KZ"</h3>
-            <p class="descr" data-i18n="card1_descr">Личный аккаунт с игрой Dead by Daylight (Казахстан).</p>
+            <h3>Dead by Daylight "KZ"</h3>
+            <p class="descr">Личный аккаунт с игрой Dead by Daylight (Казахстан).</p>
             <div class="gallery">
                 <img src="https://i.postimg.cc/pVkf6WFd/Snimok-ekрана-2026-03-27-113333.png" onclick="view(this.src)">
                 <img src="https://i.postimg.cc/PxjWBNyC/Snimok-ekрана-2026-03-27-113319.png" onclick="view(this.src)">
                 <img src="https://i.postimg.cc/hjrfG0WP/photo-2026-03-27-12-39-15(1).png" onclick="view(this.src)">
             </div>
-            <div id="status-acc1" class="status" data-i18n="loading">Загрузка...</div>
+            <div id="status-acc1" class="status">Загрузка...</div>
         </div>
 
         <div class="card">
-            <h3 data-i18n="empty_title">Пусто</h3>
-            <p class="descr" data-i18n="empty_descr">Нет описания.</p>
+            <h3>Пусто</h3>
+            <p class="descr">Скоро здесь что-то будет.</p>
             <div class="gallery">
                 <img src="https://i.postimg.cc/hjrfG0WP/photo-2026-03-27-12-39-15(1).png" onclick="view(this.src)">
             </div>
-            <div id="status-acc2" class="status" data-i18n="loading">Загрузка...</div>
+            <div id="status-acc2" class="status">Загрузка...</div>
         </div>
 
         <div class="card">
-            <h3 data-i18n="empty_title">Пусто</h3>
-            <p class="descr" data-i18n="empty_descr">Нет описания.</p>
+            <h3>Пусто</h3>
+            <p class="descr">Скоро здесь что-то будет.</p>
             <div class="gallery">
                 <img src="https://i.postimg.cc/hjrfG0WP/photo-2026-03-27-12-39-15(1).png" onclick="view(this.src)">
             </div>
-            <div id="status-acc3" class="status" data-i18n="loading">Загрузка...</div>
+            <div id="status-acc3" class="status">Загрузка...</div>
+        </div>
+
+        <div class="card">
+            <h3>Пусто</h3>
+            <p class="descr">Скоро здесь что-то будет.</p>
+            <div class="gallery">
+                <img src="https://i.postimg.cc/hjrfG0WP/photo-2026-03-27-12-39-15(1).png" onclick="view(this.src)">
+            </div>
+            <div id="status-acc4" class="status">Загрузка...</div>
+        </div>
+
+        <div class="card">
+            <h3>Пусто</h3>
+            <p class="descr">Скоро здесь что-то будет.</p>
+            <div class="gallery">
+                <img src="https://i.postimg.cc/hjrfG0WP/photo-2026-03-27-12-39-15(1).png" onclick="view(this.src)">
+            </div>
+            <div id="status-acc5" class="status">Загрузка...</div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Офлайн Активации</h2>
+    <div class="container">
+        <div class="card">
+            <h3>Poppy Playtime Base + Chapter 5</h3>
+            <p class="descr">Poppy Playtime Base + Chapter 5 ✅ АВТОВЫДАЧА 24/7 ✅ 📚 ОФФЛАЙН АКТИВАЦИЯ STEAM 📚✅БЕЗ GUARD✅</p>
+            <div class="gallery">
+                <img src="https://i.postimg.cc/fLN8GzTn/Snimok-ekrana-2026-03-28-104344.png" onclick="view(this.src)">
+                <img src="https://i.postimg.cc/hjrfG0WP/photo_2026_03_27_12_39_15(1).png" onclick="view(this.src)">
+            </div>
+            <a href="https://funpay.com/lots/offer?id=66581261" target="_blank" class="buy-btn">Перейти</a>
+        </div>
+
+        <div class="card">
+            <h3>Пусто</h3>
+            <p class="descr">Скоро здесь что-то будет.</p>
+            <div class="gallery">
+                <img src="https://i.postimg.cc/hjrfG0WP/photo-2026-03-27-12-39-15(1).png" onclick="view(this.src)">
+            </div>
+            <a href="https://funpay.com/users/2529877/" target="_blank" class="buy-btn">Перейти</a>
+        </div>
+
+        <div class="card">
+            <h3>Пусто</h3>
+            <p class="descr">Скоро здесь что-то будет.</p>
+            <div class="gallery">
+                <img src="https://i.postimg.cc/hjrfG0WP/photo-2026-03-27-12-39-15(1).png" onclick="view(this.src)">
+            </div>
+            <a href="https://funpay.com/users/2529877/" target="_blank" class="buy-btn">Перейти</a>
+        </div>
+
+        <div class="card">
+            <h3>Пусто</h3>
+            <p class="descr">Скоро здесь что-то будет.</p>
+            <div class="gallery">
+                <img src="https://i.postimg.cc/hjrfG0WP/photo-2026-03-27-12-39-15(1).png" onclick="view(this.src)">
+            </div>
+            <a href="https://funpay.com/users/2529877/" target="_blank" class="buy-btn">Перейти</a>
+        </div>
+
+        <div class="card">
+            <h3>Пусто</h3>
+            <p class="descr">Скоро здесь что-то будет.</p>
+            <div class="gallery">
+                <img src="https://i.postimg.cc/hjrfG0WP/photo-2026-03-27-12-39-15(1).png" onclick="view(this.src)">
+            </div>
+            <a href="https://funpay.com/users/2529877/" target="_blank" class="buy-btn">Перейти</a>
         </div>
     </div>
 
     <div id="modal" onclick="this.style.display='none'"><img id="mImg"></div>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage: 'ru', includedLanguages: 'ru,en', autoDisplay: false}, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -165,49 +279,30 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        // --- ЛОГИКА ПЕРЕВОДА ---
-        const translations = {
-            ru: {
-                main_title: "Доступные Аккаунты Steam",
-                profile_link: "Мой профиль на FunPay",
-                card1_title: "Dead by Daylight 'KZ'",
-                card1_descr: "Личный аккаунт с игрой Dead by Daylight (Казахстан).",
-                empty_title: "Пусто",
-                empty_descr: "Нет описания.",
-                loading: "Загрузка...",
-                status_free: "Свободен",
-                status_booked: "Забронирован"
-            },
-            en: {
-                main_title: "Available Steam Accounts",
-                profile_link: "My FunPay Profile",
-                card1_title: "Dead by Daylight 'KZ'",
-                card1_descr: "Personal account with Dead by Daylight (Kazakhstan).",
-                empty_title: "Empty",
-                empty_descr: "No description available.",
-                loading: "Loading...",
-                status_free: "Available",
-                status_booked: "Booked"
-            }
-        };
-
-        let currentLang = localStorage.getItem('user-lang') || 'ru';
-
-        function updateLanguage() {
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[currentLang][key]) {
-                    el.innerText = translations[currentLang][key];
-                }
-            });
-            // Обновляем статусы из Firebase, так как они зависят от языка
-            ['acc1', 'acc2', 'acc3'].forEach(refreshStatus);
+        // --- ЛОГИКА ПЕРЕВОДА ЧЕРЕЗ GOOGLE TRANSLATE ---
+        function getCookie(name) {
+            let match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            if (match) return match[2];
+            return null;
         }
 
         document.getElementById('lang-toggle').onclick = () => {
-            currentLang = currentLang === 'ru' ? 'en' : 'ru';
-            localStorage.setItem('user-lang', currentLang);
-            updateLanguage();
+            let currentLang = getCookie('googtrans');
+            
+            // Если сейчас переведено на английский — возвращаем оригинал (русский)
+            if (currentLang && currentLang.includes('/en')) {
+                document.cookie = "googtrans=/ru/ru; path=/";
+                if (window.location.hostname) {
+                    document.cookie = "googtrans=/ru/ru; domain=." + window.location.hostname + "; path=/";
+                }
+            } else {
+                // Если был русский — включаем английский
+                document.cookie = "googtrans=/ru/en; path=/";
+                if (window.location.hostname) {
+                    document.cookie = "googtrans=/ru/en; domain=." + window.location.hostname + "; path=/";
+                }
+            }
+            window.location.reload(); // Перезагружаем страницу
         };
 
         // --- ТЕМА И СТАТУСЫ ---
@@ -219,7 +314,6 @@
 
         if (localStorage.getItem('user-theme') === 'light') document.body.classList.add('light-theme');
 
-        // Хранилище для последних данных из Firebase, чтобы обновлять их при смене языка
         const lastData = {};
 
         function listen(id) {
@@ -234,15 +328,14 @@
             const status = data ? data.status : 'free';
             const el = document.getElementById('status-' + id);
             if(el) {
-                el.innerText = currentLang === 'ru' ? 
-                    (status === 'free' ? 'Свободен' : 'Забронирован') : 
-                    (status === 'free' ? 'Available' : 'Booked');
+                // Мы пишем статус на русском, а Google Translate сам переведет его на лету
+                el.innerText = status === 'free' ? 'Свободен' : 'Забронирован';
                 el.className = 'status ' + (status === 'free' ? 'free' : 'booked');
             }
         }
 
-        ['acc1', 'acc2', 'acc3'].forEach(listen);
-        updateLanguage(); // Инициализация языка при загрузке
+        // Слушаем только карточки аренды (1-5)
+        ['acc1', 'acc2', 'acc3', 'acc4', 'acc5'].forEach(listen);
 
         window.view = (src) => { document.getElementById('mImg').src = src; document.getElementById('modal').style.display = 'flex'; };
     </script>
