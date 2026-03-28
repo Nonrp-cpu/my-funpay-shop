@@ -139,6 +139,31 @@
         .skiptranslate iframe { display: none !important; }
         body { top: 0 !important; }
         .goog-te-combo { display: none; }
+        /* Скрываем всплывающее окно с оригинальным текстом при наведении */
+.goog-text-highlight {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+#goog-gt-tt, .goog-te-balloon-frame {
+    display: none !important;
+}
+
+.goog-te-banner-frame {
+    display: none !important;
+}
+
+/* Убираем анимацию появления/сдвига контента */
+body {
+    top: 0 !important;
+}
+
+/* Запрещаем выделение текста, которое иногда делает Гугл при переводе */
+font {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
     </style>
 </head>
 <body>
