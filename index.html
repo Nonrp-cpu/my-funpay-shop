@@ -6,31 +6,40 @@
     <title>Аккаунты Steam | Магазин</title>
     <style>
         :root {
-            --bg-color: #1a1a1d;
-            --card-bg: #25252b;
-            --text-color: #ffffff;
-            --accent-color: #00a8ff;
-            --status-free-bg: rgba(46, 204, 113, 0.2);
-            --status-booked-bg: rgba(231, 76, 60, 0.2);
+            /* Темная тема (Основная, как в админке) */
+            --bg-color: #0d0e12; 
+            --card-bg: linear-gradient(180deg, #1e2029 0%, #15161c 100%); 
+            --text-color: #ffffff; 
+            --accent-color: #007aff; 
+            --accent-glow: rgba(0, 122, 255, 0.25);
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --card-border: rgba(255, 255, 255, 0.05);
+            --input-border: #2a2c38;
         }
 
         .light-theme {
-            --bg-color: #f0f2f5;
-            --card-bg: #ffffff;
-            --text-color: #1a1a1d;
-            --accent-color: #007acc;
-            --status-free-bg: rgba(46, 204, 113, 0.1);
-            --status-booked-bg: rgba(231, 76, 60, 0.1);
+            /* Светлая тема */
+            --bg-color: #f4f5f7; 
+            --card-bg: #ffffff; 
+            --text-color: #1a1a1d; 
+            --accent-color: #007aff; 
+            --accent-glow: rgba(0, 122, 255, 0.3);
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --card-border: rgba(0, 0, 0, 0.05);
+            --input-border: #e2e8f0;
         }
 
         body { 
-            font-family: 'Segoe UI', sans-serif; 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
             background: var(--bg-color); 
             color: var(--text-color); 
             margin: 0; 
             padding: 20px; 
             text-align: center; 
-            transition: background 0.3s, color 0.3s;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
         }
 
         /* Контейнер для кнопок управления */
@@ -40,130 +49,193 @@
             left: 20px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
             z-index: 1000;
         }
 
         .control-btn {
-            padding: 10px 15px;
+            padding: 8px 16px;
             cursor: pointer;
-            background: var(--card-bg);
+            background: var(--bg-color);
             color: var(--text-color);
-            border: 1px solid var(--accent-color);
-            border-radius: 8px;
-            font-weight: bold;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            transition: 0.2s;
+            border: 1px solid var(--input-border);
+            border-radius: 20px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
         }
-        .control-btn:hover { transform: scale(1.05); }
+        .control-btn:hover { 
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-glow);
+            transform: translateY(-1px);
+        }
 
-        /* Стили для заголовков разделов */
+        /* Заголовки */
+        h1 {
+            margin-top: 50px;
+            font-weight: 600;
+            text-shadow: 0 0 20px var(--accent-glow);
+            letter-spacing: 0.5px;
+        }
+        
+        #profile-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+        #profile-link:hover { filter: brightness(1.2); }
+
         .section-title {
-            margin-top: 60px;
-            font-size: 28px;
+            margin-top: 50px;
+            font-size: 24px;
             color: var(--accent-color);
             text-transform: uppercase;
             letter-spacing: 2px;
-            margin-bottom: 10px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px var(--accent-glow);
         }
 
+        /* Сетка карточек */
         .container { 
             display: flex; 
             flex-wrap: wrap; 
             justify-content: center; 
             gap: 25px; 
-            margin-top: 20px;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
         }
 
+        /* Дизайн карточек как в админке */
         .card { 
             background: var(--card-bg); 
+            border: 1px solid var(--card-border); 
             border-radius: 16px; 
             padding: 24px; 
             width: 300px; 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3); 
-            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15); 
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
         }
-        .card:hover { transform: translateY(-5px); }
+        .card:hover { 
+            border-color: rgba(0, 122, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 0 0 20px var(--accent-glow);
+            transform: translateY(-4px); 
+        }
 
-        .descr { font-size: 14px; opacity: 0.8; margin-bottom: 20px; min-height: 40px; }
+        .card h3 {
+            margin-top: 0;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
 
-        .gallery { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+        .descr { 
+            font-size: 14px; 
+            opacity: 0.8; 
+            margin-bottom: 20px; 
+            min-height: 40px; 
+            line-height: 1.5;
+        }
+
+        .gallery { 
+            display: flex; 
+            justify-content: center; 
+            gap: 10px; 
+            margin-bottom: auto; /* Прижимает статус/кнопку к низу */
+            padding-bottom: 20px;
+        }
         .gallery img { 
-            width: 80px; height: 80px; 
+            width: 75px; height: 75px; 
             object-fit: cover; border-radius: 10px; 
             cursor: pointer; border: 2px solid transparent;
-            transition: 0.2s;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
-        .gallery img:hover { border-color: var(--accent-color); transform: scale(1.05); }
+        .gallery img:hover { 
+            border-color: var(--accent-color); 
+            transform: scale(1.08); 
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
 
+        /* Индикаторы статуса */
         .status { 
-            font-weight: bold; padding: 10px; 
-            border-radius: 8px; display: block; 
-            margin-top: 15px; text-transform: uppercase; 
-            font-size: 14px; letter-spacing: 1px;
+            font-weight: 600; 
+            padding: 12px; 
+            border-radius: 10px; 
+            display: block; 
+            text-transform: uppercase; 
+            font-size: 14px; 
+            letter-spacing: 1px;
+            background: transparent;
+            border: 1px solid;
+            transition: all 0.3s ease;
         }
-        .free { background: var(--status-free-bg); color: #2ecc71; border: 1px solid #2ecc71; }
-        .booked { background: var(--status-booked-bg); color: #e74c3c; border: 1px solid #e74c3c; }
+        .free { 
+            border-color: var(--success-color); 
+            color: var(--success-color); 
+            box-shadow: inset 0 0 10px rgba(16, 185, 129, 0.1);
+        }
+        .booked { 
+            border-color: var(--error-color); 
+            color: var(--error-color); 
+            box-shadow: inset 0 0 10px rgba(239, 68, 68, 0.1);
+        }
 
         /* Кнопка для офлайн активаций */
         .buy-btn {
             display: block;
-            margin-top: 15px;
-            padding: 10px;
-            background: var(--accent-color);
-            color: #ffffff;
+            padding: 12px;
+            background: transparent;
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
             text-decoration: none;
-            font-weight: bold;
-            border-radius: 8px;
+            font-weight: 600;
+            border-radius: 10px;
             text-transform: uppercase;
             font-size: 14px;
             letter-spacing: 1px;
-            transition: 0.2s;
-            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 10px var(--accent-glow);
         }
         .buy-btn:hover {
-            transform: scale(1.05);
-            filter: brightness(1.1);
+            background: var(--accent-color);
+            color: #ffffff;
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-2px);
         }
 
+        /* Модальное окно */
         #modal { 
             display: none; position: fixed; 
             top: 0; left: 0; width: 100%; height: 100%; 
-            background: rgba(0,0,0,0.95); justify-content: center; 
+            background: rgba(0,0,0,0.85); 
+            backdrop-filter: blur(5px);
+            justify-content: center; 
             align-items: center; z-index: 1100; 
+            cursor: pointer;
         }
-        #modal img { max-width: 90%; max-height: 85%; border-radius: 12px; border: 2px solid white; }
+        #modal img { 
+            max-width: 90%; max-height: 85%; 
+            border-radius: 16px; 
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
 
         /* Скрываем всплывающую панель Google Translate вверху экрана */
         .skiptranslate iframe { display: none !important; }
         body { top: 0 !important; }
         .goog-te-combo { display: none; }
-        /* Скрываем всплывающее окно с оригинальным текстом при наведении */
-.goog-text-highlight {
-    background-color: transparent !important;
-    box-shadow: none !important;
-    border: none !important;
-}
-
-#goog-gt-tt, .goog-te-balloon-frame {
-    display: none !important;
-}
-
-.goog-te-banner-frame {
-    display: none !important;
-}
-
-/* Убираем анимацию появления/сдвига контента */
-body {
-    top: 0 !important;
-}
-
-/* Запрещаем выделение текста, которое иногда делает Гугл при переводе */
-font {
-    background-color: transparent !important;
-    box-shadow: none !important;
-}
+        .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; border: none !important; }
+        #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+        .goog-te-banner-frame { display: none !important; }
+        font { background-color: transparent !important; box-shadow: none !important; }
     </style>
 </head>
 <body>
@@ -171,12 +243,12 @@ font {
     <div id="google_translate_element" style="display:none;"></div>
 
     <div class="controls">
-        <button id="theme-toggle" class="control-btn">🌓 Theme</button>
+        <button id="theme-toggle" class="control-btn">🌓 Тема</button>
         <button id="lang-toggle" class="control-btn">🇷🇺 RU / EN</button>
     </div>
 
     <h1>Доступные Аккаунты Steam</h1>
-    <p><a href="https://funpay.com/users/2529877/" target="_blank" id="profile-link" style="color: var(--accent-color); text-decoration: none; font-weight: bold;">Мой профиль на FunPay</a></p>
+    <p><a href="https://funpay.com/users/2529877/" target="_blank" id="profile-link">Мой профиль на FunPay</a></p>
 
     <h2 class="section-title">Аренда Аккаунтов</h2>
     <div class="container">
@@ -304,7 +376,6 @@ font {
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        // --- ЛОГИКА ПЕРЕВОДА ЧЕРЕЗ GOOGLE TRANSLATE ---
         function getCookie(name) {
             let match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
             if (match) return match[2];
@@ -313,24 +384,20 @@ font {
 
         document.getElementById('lang-toggle').onclick = () => {
             let currentLang = getCookie('googtrans');
-            
-            // Если сейчас переведено на английский — возвращаем оригинал (русский)
             if (currentLang && currentLang.includes('/en')) {
                 document.cookie = "googtrans=/ru/ru; path=/";
                 if (window.location.hostname) {
                     document.cookie = "googtrans=/ru/ru; domain=." + window.location.hostname + "; path=/";
                 }
             } else {
-                // Если был русский — включаем английский
                 document.cookie = "googtrans=/ru/en; path=/";
                 if (window.location.hostname) {
                     document.cookie = "googtrans=/ru/en; domain=." + window.location.hostname + "; path=/";
                 }
             }
-            window.location.reload(); // Перезагружаем страницу
+            window.location.reload(); 
         };
 
-        // --- ТЕМА И СТАТУСЫ ---
         const toggleBtn = document.getElementById('theme-toggle');
         toggleBtn.onclick = () => {
             document.body.classList.toggle('light-theme');
@@ -353,13 +420,11 @@ font {
             const status = data ? data.status : 'free';
             const el = document.getElementById('status-' + id);
             if(el) {
-                // Мы пишем статус на русском, а Google Translate сам переведет его на лету
                 el.innerText = status === 'free' ? 'Свободен' : 'Забронирован';
                 el.className = 'status ' + (status === 'free' ? 'free' : 'booked');
             }
         }
 
-        // Слушаем только карточки аренды (1-5)
         ['acc1', 'acc2', 'acc3', 'acc4', 'acc5'].forEach(listen);
 
         window.view = (src) => { document.getElementById('mImg').src = src; document.getElementById('modal').style.display = 'flex'; };
